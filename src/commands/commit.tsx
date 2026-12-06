@@ -25,11 +25,17 @@ export const commit = {
 		"Commit dirty submodules with a message, then commit the metarepo pointers",
 	args: [],
 	flags: [
-		{ name: "message", description: "Commit message (-m)", required: true },
+		{
+			name: "message",
+			description: "The commit message",
+			required: true,
+			value: "message",
+		},
 		{
 			name: "workspace",
 			description: "Only commit this submodule",
 			required: false,
+			value: "name",
 		},
 	],
 	example: 'commit -m "lighter link underlines"',

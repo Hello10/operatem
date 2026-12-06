@@ -23,9 +23,9 @@ export const sync = {
 	flags: [
 		{
 			name: "bump",
-			description:
-				"Commit pointer bumps after syncing (default on; use --no-bump to skip)",
+			description: "Leave pointers that have fallen behind uncommitted",
 			required: false,
+			on: true,
 		},
 	],
 	example: "sync",

@@ -111,9 +111,9 @@ export const statusCommand = {
 	flags: [
 		{
 			name: "fetch",
-			description:
-				"Fetch before comparing (default on; use --no-fetch to skip)",
+			description: "Compare with what was last fetched, without fetching",
 			required: false,
+			on: true,
 		},
 	],
 	example: "status",

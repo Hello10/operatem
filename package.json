@@ -4,35 +4,46 @@
 	"description": "Simple metarepo management around git submodules",
 	"type": "module",
 	"bin": {
-		"operatem": "./src/cli.ts"
+		"operatem": "./dist/cli.js"
 	},
+	"files": [
+		"dist",
+		"docs"
+	],
 	"scripts": {
-		"build": "tsc",
+		"build": "vp pack",
 		"dev": "tsx src/cli.ts",
 		"start": "tsx src/cli.ts",
 		"docs": "tsx scripts/docs.ts",
+		"site": "vp dev site --config site/vite.config.ts",
+		"site:build": "vp build site --config site/vite.config.ts",
 		"test": "tsx --test test/*.test.ts && tsx scripts/docs.ts --check",
 		"check": "vp check",
 		"fix": "vp check --fix",
-		"verify": "vp check && pnpm test",
+		"verify": "vp pack && vp check && pnpm test",
+		"prepublishOnly": "vp run build",
 		"prepare": "vp config"
 	},
 	"dependencies": {
 		"execa": "^9.3.1",
 		"ink": "^6.2.0",
 		"meow": "^13.2.0",
-		"react": "^19.0.0",
-		"tsx": "^4.17.0"
+		"react": "^19.0.0"
 	},
 	"devDependencies": {
+		"@diso.io/doc": "^1.0.0-beta.4",
+		"@diso.io/groutcho": "^1.0.0-beta.4",
+		"@diso.io/hype": "^1.0.0-beta.4",
+		"@hello10/diagrams": "^0.2.1-beta.0",
 		"@hello10/config-vite-plus": "^1.0.0",
 		"@types/node": "^22.5.0",
 		"@types/react": "^19.0.0",
+		"tsx": "^4.17.0",
 		"typescript": "^5.5.4",
 		"vite-plus": "catalog:"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=20"
 	},
 	"devEngines": {
 		"runtime": {
@@ -56,10 +67,10 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/jumpsystems/operatem.git"
+		"url": "https://github.com/Hello10/operatem.git"
 	},
 	"bugs": {
-		"url": "https://github.com/jumpsystems/operatem/issues"
+		"url": "https://github.com/Hello10/operatem/issues"
 	},
-	"homepage": "https://github.com/jumpsystems/operatem"
+	"homepage": "https://operatem.hello10.com"
 }

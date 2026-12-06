@@ -151,10 +151,11 @@ export const install = {
 			name: "workspace",
 			description: "Install only in specific workspace",
 			required: false,
+			value: "name",
 		},
 		{ name: "parallel", description: "Install in parallel", required: false },
 	],
-	example: "install --workspace brand",
+	example: "install --workspace web",
 	component: Install,
 	validate: () => ({ valid: true }),
 };
