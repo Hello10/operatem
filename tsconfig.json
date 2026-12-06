@@ -11,8 +11,15 @@
 		"jsx": "react-jsx",
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
-		"resolveJsonModule": true
+		"resolveJsonModule": true,
+		"types": ["node", "vite-plus/client", "@diso.io/doc/markdown"]
 	},
-	"include": ["src/**/*", "test/**/*", "scripts/**/*", "vite.config.ts"],
+	"include": [
+		"src/**/*",
+		"test/**/*",
+		"scripts/**/*",
+		"site/**/*",
+		"vite.config.ts"
+	],
 	"exclude": ["node_modules", "dist"]
 }
