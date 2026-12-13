@@ -374,6 +374,6 @@ test("add refuses a metarepo that is dirty and behind", async () => {
 });
 
 test("repoNameFromUrl handles SSH and HTTPS URLs", () => {
-	assert.equal(repoNameFromUrl("git@github.com:Hello10/brand.git"), "brand");
-	assert.equal(repoNameFromUrl("https://github.com/Hello10/brand"), "brand");
+	assert.equal(repoNameFromUrl("git@github.com:acme/web.git"), "web");
+	assert.equal(repoNameFromUrl("https://github.com/acme/web"), "web");
 });

@@ -9,7 +9,7 @@ export interface AddOptions {
 	name?: string;
 }
 
-/* git@github.com:Hello10/brand.git and https://github.com/Hello10/brand both give brand. */
+/* git@github.com:acme/web.git and https://github.com/acme/web both give web. */
 export function repoNameFromUrl(url: string): string {
 	const match = url.match(/([^/:]+?)(?:\.git)?$/);
 	return match ? match[1] : "repo";

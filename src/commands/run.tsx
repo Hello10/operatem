@@ -182,10 +182,11 @@ export const run = {
 			name: "workspace",
 			description: "Run only in specific workspace",
 			required: false,
+			value: "name",
 		},
 		{ name: "parallel", description: "Run in parallel", required: false },
 	],
-	example: "run build --workspace brand",
+	example: "run build --workspace web",
 	component: RunScript,
 	validate: (args: string[], flags: Record<string, any> = {}) => {
 		if (args.length < 1) {

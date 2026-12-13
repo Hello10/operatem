@@ -1,5 +1,10 @@
 import type { CommandDefinition, CommandGroup } from "./CommandDefinition";
 import * as commands from "./commands";
+import { flagUsage } from "./docs";
+
+/** As `flagUsage`, with a flag's long name: meow's help shows `--message`. */
+const usageOf = (flag: Parameters<typeof flagUsage>[0]): string =>
+	flagUsage(flag).replace(/^-m\b/, "--message");
 
 export function generateUsage(): string {
 	// Get unique items (avoid duplicates from exports)
@@ -36,9 +41,7 @@ export function generateUsage(): string {
 				const flagStr = cmd.flags
 					? cmd.flags
 							.map((flag) =>
-								flag.required
-									? `--${flag.name} <value>`
-									: `[--${flag.name} <value>]`,
+								flag.required ? usageOf(flag) : `[${usageOf(flag)}]`,
 							)
 							.join(" ")
 					: "";
@@ -63,9 +66,7 @@ export function generateUsage(): string {
 			const flagStr = cmd.flags
 				? cmd.flags
 						.map((flag) =>
-							flag.required
-								? `--${flag.name} <value>`
-								: `[--${flag.name} <value>]`,
+							flag.required ? usageOf(flag) : `[${usageOf(flag)}]`,
 						)
 						.join(" ")
 				: "";

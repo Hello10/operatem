@@ -22,14 +22,20 @@ export const add = {
 		"Add a new submodule, syncing a metarepo that is behind origin first",
 	args: [],
 	flags: [
-		{ name: "url", description: "Git repository URL", required: true },
+		{
+			name: "url",
+			description: "Git repository URL",
+			required: true,
+			value: "url",
+		},
 		{
 			name: "name",
 			description: "Submodule name (defaults to repo name)",
 			required: false,
+			value: "name",
 		},
 	],
-	example: "add --url git@github.com:Hello10/brand.git",
+	example: "add --url git@github.com:acme/web.git",
 	component: AddSubmodule,
 	validate: (args: string[], flags: Record<string, any> = {}) => {
 		if (!flags.url) {
