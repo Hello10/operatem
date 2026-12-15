@@ -31,4 +31,4 @@ minimumReleaseAgeExclude:
   - "@diso.io/groutcho-core@1.0.0-beta.7"
   - "@diso.io/groutcho@1.0.0-beta.7"
   - "@diso.io/hype@1.0.0-beta.7"
-  - "@hello10/diagrams@1.0.0-beta.2"
+  - "@hello10/diagrams@1.0.0-beta.3"
